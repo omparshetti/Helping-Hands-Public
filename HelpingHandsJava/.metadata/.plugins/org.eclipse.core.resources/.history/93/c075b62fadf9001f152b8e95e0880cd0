@@ -1,0 +1,5 @@
+package com.helpingHands.demo.constants;
+
+public class PDFConstants {
+	public static final String PDF_GENERATION_ERROR = "Error occurred while generating the PDF document.";
+}

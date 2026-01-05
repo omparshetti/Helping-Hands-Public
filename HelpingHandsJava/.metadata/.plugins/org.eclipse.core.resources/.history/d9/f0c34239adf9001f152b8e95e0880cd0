@@ -1,0 +1,5 @@
+package com.helpingHands.demo.constants;
+
+public class PatientVerificationConstants {
+	public static final String PATIENT_VERIFICATION_NOT_FOUND = "PatientVerification not found with id: ";
+}

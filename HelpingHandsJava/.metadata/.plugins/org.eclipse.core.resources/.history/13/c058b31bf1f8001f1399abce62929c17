@@ -1,0 +1,93 @@
+package com.helpingHands.demo.serviceImplTest;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Map;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.client.RestTemplate;
+
+import com.helpingHands.demo.services.serviceImpl.RecaptchaService;
+
+public class RecaptchaServiceTest {
+
+    @InjectMocks
+    private RecaptchaService recaptchaService;
+
+    @Mock
+    private RestTemplate restTemplate;
+
+    @Value("${recaptcha.secret}")
+    private String secretKey;
+
+    private static final String VERIFY_URL = "https://www.google.com/recaptcha/api/siteverify";
+
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
+
+    @Test
+    void testVerifyRecaptcha_Success() {
+        // Arrange
+        String token = "valid-token";
+        Map<String, Object> mockResponse = Map.of("success", true);
+
+        when(restTemplate.postForObject(eq(VERIFY_URL), any(Map.class), eq(Map.class))).thenReturn(mockResponse);
+
+        // Act
+        boolean result = recaptchaService.verifyRecaptcha(token);
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    void testVerifyRecaptcha_Failure() {
+        // Arrange
+        String token = "invalid-token";
+        Map<String, Object> mockResponse = Map.of("success", false);
+
+        when(restTemplate.postForObject(eq(VERIFY_URL), any(Map.class), eq(Map.class))).thenReturn(mockResponse);
+
+        // Act
+        boolean result = recaptchaService.verifyRecaptcha(token);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void testVerifyRecaptcha_NullResponse() {
+        // Arrange
+        String token = "some-token";
+
+        when(restTemplate.postForObject(eq(VERIFY_URL), any(Map.class), eq(Map.class))).thenReturn(null);
+
+        // Act
+        boolean result = recaptchaService.verifyRecaptcha(token);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void testVerifyRecaptcha_ExceptionHandling() {
+        // Arrange
+        String token = "some-token";
+
+        when(restTemplate.postForObject(eq(VERIFY_URL), any(Map.class), eq(Map.class))).thenThrow(new RuntimeException("Error"));
+
+        // Act
+        boolean result = recaptchaService.verifyRecaptcha(token);
+
+        // Assert
+        assertFalse(result);
+    }
+}

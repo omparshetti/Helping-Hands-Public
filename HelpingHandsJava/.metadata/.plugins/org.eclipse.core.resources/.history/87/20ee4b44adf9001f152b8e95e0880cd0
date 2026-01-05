@@ -1,0 +1,5 @@
+package com.helpingHands.demo.constants;
+
+public class HospitalDetailsConstants {
+	public static final String HOSPITAL_DETAILS_NOT_FOUND = "Hospital details not found with id: ";
+}

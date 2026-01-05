@@ -1,0 +1,96 @@
+package com.helpingHands.demo.controllerTest;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.MockMvc;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.helpingHands.demo.DTO.UserDTO;
+import com.helpingHands.demo.services.UserServices;
+
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
+@AutoConfigureMockMvc
+class UserControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private UserServices userServices;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Test
+    void testLoginUser_Success() throws Exception {
+        UserDTO userDTO = new UserDTO();
+        userDTO.setEmail("test@example.com");
+        userDTO.setPassword("password123");
+
+        when(userServices.getUserByEmail("test@example.com")).thenReturn(userDTO);
+
+        mockMvc.perform(post("/users/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(userDTO)))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void testLoginUser_Failure() throws Exception {
+        when(userServices.getUserByEmail("wrong@example.com")).thenReturn(null);
+
+        UserDTO invalidUser = new UserDTO();
+        invalidUser.setEmail("wrong@example.com");
+        invalidUser.setPassword("wrongpass");
+
+        mockMvc.perform(post("/users/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(invalidUser)))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void testRegisterUser() throws Exception {
+        UserDTO userDTO = new UserDTO();
+        userDTO.setName("New User");
+        userDTO.setEmail("new@example.com");
+        userDTO.setPassword("password123");
+        userDTO.setContactNumber("1234567890");
+
+        when(userServices.registerUser(any(UserDTO.class))).thenReturn(userDTO);
+
+        mockMvc.perform(post("/users/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(userDTO)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("new@example.com"));
+    }
+
+    @Test
+    void testGetUserById() throws Exception {
+        UserDTO userDTO = new UserDTO();
+        userDTO.setName("User One");
+        userDTO.setEmail("user1@example.com");
+        userDTO.setPassword("password");
+        userDTO.setContactNumber("1234567890");
+
+        when(userServices.getUserById(1)).thenReturn(userDTO);
+
+        mockMvc.perform(get("/users/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("user1@example.com"));
+    }
+}

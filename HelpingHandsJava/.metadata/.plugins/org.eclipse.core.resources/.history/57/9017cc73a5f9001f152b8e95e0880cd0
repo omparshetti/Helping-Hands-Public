@@ -1,0 +1,57 @@
+package com.helpingHands.demo.mapper;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.UUID;
+
+import org.springframework.stereotype.Component;
+
+import com.helpingHands.demo.DTO.DonationsDTO;
+import com.helpingHands.demo.entities.Donations;
+import com.helpingHands.demo.entities.Fundraiser;
+import com.helpingHands.demo.entities.User;
+
+@Component
+public class DonationsMapper {
+    
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+    public Donations toEntity(DonationsDTO dto, Fundraiser fundraiser, User user) {
+        if (dto == null || fundraiser == null || user == null) {
+            return null;
+        }
+
+        Donations donation = new Donations();
+        donation.setFundraiser(fundraiser);
+        donation.setUser(user);
+        donation.setAmount(dto.getAmount());
+        donation.setDonationDate(LocalDate.now());
+        donation.setTransactionId(generateTransactionId());
+        donation.setStatus(dto.getStatus());
+        return donation;
+    }
+
+    public DonationsDTO toDTO(Donations entity) {
+        if (entity == null) {
+            return null;
+        }
+
+        DonationsDTO dto = new DonationsDTO();
+        dto.setDonationId(entity.getDonationId());
+        dto.setFundraiserId(entity.getFundraiser() != null ? entity.getFundraiser().getId() : 0);
+        dto.setUserId(entity.getUser() != null ? entity.getUser().getUserId() : 0);
+        dto.setAmount(entity.getAmount());
+        dto.setDonationDate(formatDate(entity.getDonationDate())); 
+        dto.setTransactionId(entity.getTransactionId());
+        dto.setStatus(entity.getStatus());
+        return dto;
+    }
+    
+    private String generateTransactionId() {
+        return "T-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+    }
+    
+    private String formatDate(LocalDate date) {
+        return (date != null) ? date.format(DATE_FORMATTER) : null;
+    }
+}

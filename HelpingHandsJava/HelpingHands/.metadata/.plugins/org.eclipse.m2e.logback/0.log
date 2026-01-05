@@ -1,0 +1,1 @@
+2026-01-05 20:07:27,083 [Worker-0: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is not available. Remote download required.

@@ -1,0 +1,83 @@
+package com.helpingHands.demo.serviceImplTest;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.client.RestTemplate;
+
+import com.helpingHands.demo.constants.OpenAIConstants;
+import com.helpingHands.demo.services.serviceImpl.OpenAIService;
+
+public class OpenAIServiceTest {
+
+    private OpenAIService openAIService;
+    private RestTemplate restTemplate;
+
+    @BeforeEach
+    void setUp() {
+        restTemplate = mock(RestTemplate.class);
+        openAIService = new OpenAIService();
+
+        // Override final static constants using ReflectionTestUtils
+        ReflectionTestUtils.setField(OpenAIConstants.class, "OPENAI_API_URL", "https://api.openai.com/v1/completions");
+        ReflectionTestUtils.setField(OpenAIConstants.class, "API_KEY", "test_api_key");
+    }
+
+    @Test
+    void testGeneratePost_Success() {
+        // Arrange
+        String prompt = "Write a motivational quote.";
+        String expectedResponse = "{ \"choices\": [{ \"text\": \"Believe in yourself!\" }] }";
+        ResponseEntity<String> mockResponse = new ResponseEntity<>(expectedResponse, HttpStatus.OK);
+
+        when(restTemplate.exchange(anyString(), eq(HttpMethod.POST), any(HttpEntity.class), eq(String.class)))
+                .thenReturn(mockResponse);
+
+        String result = openAIService.generatePost(prompt);
+        
+        assertNotNull(result);
+        assertTrue(result.contains("Believe in yourself"));
+    }
+
+    @Test
+    void testGeneratePost_ApiError() {
+        // Arrange
+        String prompt = "Tell me a joke.";
+
+        when(restTemplate.exchange(anyString(), eq(HttpMethod.POST), any(HttpEntity.class), eq(String.class)))
+                .thenThrow(new RuntimeException("OpenAI API error"));
+        
+        String result = openAIService.generatePost(prompt);
+
+        assertNull(result);
+    }
+
+    @Test
+    void testGeneratePost_NullPrompt() {
+        
+        String result = openAIService.generatePost(null);
+        
+        assertNull(result);
+    }
+
+    @Test
+    void testGeneratePost_EmptyPrompt() {
+        
+        String result = openAIService.generatePost("");
+
+        assertNull(result);
+    }
+}

@@ -1,0 +1,15 @@
+package com.helpingHands.demo.constants;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+public class HospitalDetailsConstantsTest {
+
+    @Test
+    void testHospitalDetailsConstantsValues() {
+        assertNotNull(HospitalDetailsConstants.HOSPITAL_DETAILS_NOT_FOUND);
+        assertEquals("Hospital details not found with id: ", HospitalDetailsConstants.HOSPITAL_DETAILS_NOT_FOUND);
+    }
+
+}
