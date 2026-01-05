@@ -6,6 +6,6 @@ public class OpenAIConstants {
     }
 
 	public static final String OPENAI_API_URL = "https://api.openai.com/v1/completions";
-	public static final String API_KEY = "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";
+	public static final String API_KEY = "api-key";
 
 }

@@ -1,5 +1,0 @@
-package com.helpingHands.demo.constants;
-
-public class BackgroundConstants {
-	public static final String BACKGROUND_NOT_FOUND = "Background not found with id: ";
-}

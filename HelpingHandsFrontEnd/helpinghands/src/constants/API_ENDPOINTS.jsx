@@ -67,14 +67,14 @@ const API_ENDPOINTS = {
 
   //opean AI
   POST_OPENAI: "https://api.openai.com/v1/chat/completions",
-  OPENAI_SITE_KEY: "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",
+  OPENAI_SITE_KEY: "your-openai-site-key-here",
 
   //stripe-public-key
-  STRIPE_PUBLIC_KEY: "pk_test_51QjgqfLEQrBZLFH1kQuw41WhvyRM2X53TzHb6z1yhDGN60UaqIJ0vggKNaGS71o6nTD7McEAjurRpWDsq1BvzDwc00mVeTlsxZ",
+  STRIPE_PUBLIC_KEY: "your-stripe-public-key-here",
   PAYMENT_CHECKOUT_URL: "http://localhost:8080/payment/checkout",
 
   //recaptcha-site-key
-  RECAPTCHA_SITE_KEY: "6LfWFtEqAAAAACfqOz8k0yjimItEdrK2VBod6sCq",
+  RECAPTCHA_SITE_KEY: "your-recaptcha-site-key-here",
 
 };
 

@@ -6,7 +6,7 @@ public class PaymentConstants {
     }
 
 	    // Stripe API Key
-	    public static final String STRIPE_API_KEY = "sk_test_51QjgqfLEQrBZLFH1JzFeAoP9Xcm4SeRugygAaRS8OQuvCuyUucw8geYN0qeiID7Ifz0G2lmAUqg9rXpDfSAmTntd00fxOspivg";
+	    public static final String STRIPE_API_KEY = "api-key";
 
 	    // Default Currency
 	    public static final String DEFAULT_CURRENCY = "INR";

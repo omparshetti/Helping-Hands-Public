@@ -35,7 +35,7 @@
 //	
 //    public PaymentResponseDTO donateCheckout(PaymentDTO dto) {
 //    	
-//        Stripe.apiKey = "sk_test_51QjgqfLEQrBZLFH1JzFeAoP9Xcm4SeRugygAaRS8OQuvCuyUucw8geYN0qeiID7Ifz0G2lmAUqg9rXpDfSAmTntd00fxOspivg";
+//        Stripe.apiKey = "your api key";
 //
 //        Session session = null;
 //
